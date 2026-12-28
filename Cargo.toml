@@ -1,0 +1,43 @@
+[package]
+name = "ferrosky-diagnose"
+version = "0.1.0"
+edition = "2024"
+authors = ["Christian Wöhrle"]
+license = "MPL-2.0"
+description = "Reads a Ferrosky diagnostics bundle and shows what went wrong and when"
+repository = "https://github.com/acocalypso/ferrosky-diagnose"
+publish = false
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "default_fonts", "wgpu", "wayland", "x11"] }
+egui-winit = { version = "0.38.1", default-features = false, features = ["links"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+jiff = { version = "1", features = ["tzdb-bundle-always"] }
+rfd = "0.18"
+serde_json = "1"
+sys-locale = "0.3"
+# eframe without its default features also drops the backends of wgpu
+wgpu = "30"
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["wgpu", "snapshot"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
